@@ -1,0 +1,255 @@
+:root {
+  --bg: #260a12;
+  --surface: #350f1a;
+  --surface-hover: #421321;
+  --text: #f6ecee;
+  --muted: #cfa9b3;
+  --border: #692437;
+  --accent: #ffccd5;
+  --highlight: #f4a261;
+  --pixel-green: #6ee7b7;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 400;
+  line-height: 1.7;
+  padding: 2rem 1.5rem 4rem;
+}
+
+.container {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+/* Topbar */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 3.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px dashed var(--border);
+  font-family: 'Silkscreen', monospace;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--pixel-green);
+  display: inline-block;
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px var(--pixel-green);
+}
+
+.lang-switch {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.lang-switch button {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-family: 'Silkscreen', monospace;
+  font-size: 0.78rem;
+  cursor: pointer;
+  padding: 0.2rem 0.3rem;
+}
+
+.lang-switch button.active,
+.lang-switch button:hover {
+  color: var(--highlight);
+}
+
+/* Header */
+header {
+  margin-bottom: 4rem;
+}
+
+h1 {
+  font-family: 'Silkscreen', monospace;
+  font-size: 2.1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin-bottom: 0.75rem;
+  color: var(--accent);
+  text-shadow: 3px 3px 0px #120307;
+}
+
+.subtitle {
+  color: var(--highlight);
+  font-size: 0.92rem;
+}
+
+/* Sections */
+section {
+  margin-bottom: 4rem;
+}
+
+h2 {
+  font-family: 'Silkscreen', monospace;
+  font-size: 0.92rem;
+  font-weight: 400;
+  color: var(--accent);
+  margin-bottom: 1.5rem;
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 0.5rem;
+}
+
+p.lead {
+  font-size: 1rem;
+  color: var(--text);
+  margin-bottom: 1rem;
+}
+
+section p {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+/* Timeline */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 145px 1fr;
+  gap: 1rem;
+  padding-left: 0.75rem;
+  border-left: 2px solid var(--border);
+}
+
+.meta {
+  font-family: 'Silkscreen', monospace;
+  font-size: 0.75rem;
+  color: var(--highlight);
+  padding-top: 0.2rem;
+}
+
+.details h3 {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 0.2rem;
+}
+
+.details .place {
+  font-size: 0.86rem;
+  color: var(--accent);
+}
+
+.details .desc {
+  font-size: 0.86rem;
+  margin-top: 0.4rem;
+  color: var(--muted);
+}
+
+/* Cards Grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 1.25rem;
+}
+
+.card {
+  background-color: var(--surface);
+  border: 2px solid var(--border);
+  box-shadow: 4px 4px 0px #140409;
+  padding: 1.35rem;
+  transition: transform 0.15s, background-color 0.15s, border-color 0.15s;
+}
+
+.card:hover {
+  background-color: var(--surface-hover);
+  border-color: var(--highlight);
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px #140409;
+}
+
+.tag {
+  display: inline-block;
+  font-family: 'Silkscreen', monospace;
+  font-size: 0.72rem;
+  color: var(--highlight);
+  margin-bottom: 0.65rem;
+}
+
+.card h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 0.45rem;
+}
+
+.card p {
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+
+/* Links */
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+
+.links a {
+  font-family: 'Silkscreen', monospace;
+  font-size: 0.82rem;
+  color: var(--accent);
+  text-decoration: none;
+  background-color: var(--surface);
+  border: 2px solid var(--border);
+  box-shadow: 3px 3px 0px #140409;
+  padding: 0.45rem 0.75rem;
+  transition: all 0.15s;
+}
+
+.links a:hover {
+  color: var(--bg);
+  background-color: var(--highlight);
+  border-color: var(--highlight);
+  transform: translate(-1px, -1px);
+}
+
+/* Footer */
+footer {
+  margin-top: 5rem;
+  padding-top: 1.25rem;
+  border-top: 2px dashed var(--border);
+  font-family: 'Silkscreen', monospace;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  h1 {
+    font-size: 1.55rem;
+  }
+  .item {
+    grid-template-columns: 1fr;
+    gap: 0.3rem;
+  }
+}
